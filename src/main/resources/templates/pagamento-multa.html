@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Atualizar Pagamento da Multa</title>
+    <link th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}" rel="stylesheet" />
+</head>
+
+<body>
+    <div class="card" style="margin: 10px">
+        <div class="card-header">
+            <h1 class="card-title">Atualizar Pagamento da Multa</h1>
+        </div>
+        <div class="card-body">
+
+            <div class="mb-3">
+                <p class="mb-1"><strong>Placa:</strong> <span th:text="${multa.carro != null ? multa.carro.placa : ''}"></span></p>
+                <p class="mb-1"><strong>Infração:</strong> <span th:text="${multa.infracao != null ? multa.infracao.descricao : ''}"></span></p>
+                <p class="mb-1"><strong>Valor da Infração:</strong>
+                    <span th:text="|R$ ${#numbers.formatDecimal(multa.infracao != null ? multa.infracao.valor : 0.0, 1, 'POINT', 2, 'COMMA')}|"></span>
+                </p>
+                <p class="mb-1"><strong>Situação Atual:</strong> <span th:text="${multa.situacao}"></span></p>
+                <p class="mb-1"><strong>Valor Devido Atual:</strong>
+                    <span th:text="|R$ ${#numbers.formatDecimal(multa.valorDevido, 1, 'POINT', 2, 'COMMA')}|"></span>
+                </p>
+            </div>
+
+            <form method="POST" th:action="@{/multas/pagamento/salvar}" class="d-flex align-items-center gap-2 flex-wrap">
+                <input type="hidden" name="id" th:value="${multa.id}" />
+
+                <div>
+                    <label class="form-label">Valor Pago (R$)</label>
+                    <input type="number" step="0.01" min="0" class="form-control" name="valorPago"
+                        th:value="${multa.valorPago}" required />
+                </div>
+
+                <div>
+                    <label class="form-label">Data de Pagamento</label>
+                    <input type="date" class="form-control" name="dataPagamento"
+                        th:value="${multa.dataPagamento}" />
+                </div>
+
+                <div class="align-self-end d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">Salvar Pagamento</button>
+                    <a class="btn btn-secondary"
+                        th:href="@{/relatorio-multas/buscar(placa=${multa.carro != null ? multa.carro.placa : ''})}">
+                        Cancelar
+                    </a>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</body>
+
+</html>

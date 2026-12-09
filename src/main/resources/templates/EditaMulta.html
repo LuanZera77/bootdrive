@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Editar Multa</title>
+    <link th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}" rel="stylesheet" />
+</head>
+
+<body>
+    <div class="card" style="margin: 10px">
+        <div class="card-header">
+            <h1 class="card-title bg-primary text-white p-2">Editar Multa Cadastrada - Cristiane Camila da Silva Paravá</h1>
+        </div>
+        <div class="card-body">
+
+            <form method="POST" th:object="${multa}" th:action="@{/multas}" style="margin: 20px 0">
+
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    
+                    <!-- Campo oculto para o ID -->
+                    <input type="hidden" class="form-control" readOnly="readonly" th:field="*{id}" />
+
+                    <!-- Seleção do Carro -->
+                    <select class="form-control" th:field="*{carro.id}" style="max-width: 200px;" required>
+                        <option value="">Selecione o Carro</option>
+                        <option th:each="carro : ${carros}" th:value="${carro.id}" th:text="${carro.placa}"></option>
+                    </select>
+
+                    <!-- Seleção da Infração -->
+                    <select class="form-control" th:field="*{infracao.id}" style="max-width: 250px;" required>
+                        <option value="">Selecione a Infração</option>
+                        <option th:each="infracao : ${infracoes}" th:value="${infracao.id}" th:text="${infracao.descricao}"></option>
+                    </select>
+
+                    <!-- Ano -->
+                    <input type="text" class="form-control" placeholder="Ano" th:field="*{ano}" style="max-width: 120px;" required />
+
+                    <!-- Cidade -->
+                    <input type="text" class="form-control" placeholder="Cidade" th:field="*{cidade}" style="max-width: 200px;" required />
+
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                
+                </div>
+
+            </form>
+
+            <a class="btn btn-secondary" th:href="@{/multas}">Voltar para a Listagem</a>
+        </div>
+    </div>
+</body>
+
+</html>
